@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+logs/
+*.pid
+.app.pid
+.agent.pid
