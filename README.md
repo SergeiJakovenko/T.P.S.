@@ -131,3 +131,10 @@ pool == 0  или  (pool >= low  и  (r == 0  или  r > high))
 - окно взятки — `engine.py` (`take_low = max(TAKE_MIN, v - TAKE_WINDOW)`);
 - алгоритмы — `strategy.py`;
 - интерфейс — `index.html`.
+
+## Для агента
+
+- `AGENTS.md` — краткие правила работы с репозиторием.
+- `./sync.sh pull` — синхронизация и проверки.
+- `./sync.sh check` — тесты.
+- `./sync.sh push "сообщение"` — коммит и отправка.
