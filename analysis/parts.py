@@ -94,3 +94,12 @@ def equal_from(max_n: int = 100, low: int = 1, high: int = 2):
         if all(abs(p - 1/3) < 1e-12 for p in probs):
             return n
     return None
+
+
+def near_equal_from(eps: float = 1e-3, max_n: int = 300,
+                    low: int = 1, high: int = 2):
+    """Первый сток, начиная с которого все шансы в пределах eps от 1/3."""
+    for n, probs in p1_all(max_n, low, high):
+        if all(abs(p - 1/3) < eps for p in probs):
+            return n
+    return None
