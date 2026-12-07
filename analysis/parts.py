@@ -80,3 +80,17 @@ def find_period(values: list, max_period: int = 12):
                for i in range(len(values) - period)):
             return period
     return None
+
+
+def p1_all(max_n: int = 60, low: int = 1, high: int = 2) -> list:
+    """Вероятности Первого для всех стоков 1..max_n."""
+    return [(n, equilibrium_probs(n, 0, low, high, 3))
+            for n in range(1, max_n + 1)]
+
+
+def equal_from(max_n: int = 100, low: int = 1, high: int = 2):
+    """Первый сток, начиная с которого все шансы равны 1/3."""
+    for n, probs in p1_all(max_n, low, high):
+        if all(abs(p - 1/3) < 1e-12 for p in probs):
+            return n
+    return None
