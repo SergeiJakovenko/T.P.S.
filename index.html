@@ -257,7 +257,7 @@ function renderMoves(s) {
     box.appendChild(b);
   }
   if (s.turn === 'agent') {
-    hint.textContent = 'Ход агента…';
+    hint.textContent = 'Взятие агента…';
   } else if (s.pool < s.take_low) {
     hint.textContent = 'Осталось меньше минимума — забирайте остаток.';
   } else {
@@ -840,7 +840,7 @@ function render(s) {
 
   if (s.phase === 'game') {
     out.value = 'Остаток: ' + s.pool;
-    turnEl.textContent = s.turn === 'agent' ? 'Ход агента' : 'Ход: ' + nameOf(s, s.turn);
+    turnEl.textContent = s.turn === 'agent' ? 'Взятие агента' : 'Взятие: ' + nameOf(s, s.turn);
     logEl.innerHTML = s.log.slice(-5).map(l =>
       l.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>');
     logEl.scrollTop = logEl.scrollHeight;

@@ -29,5 +29,38 @@ def report(low: int = 1, high: int = 2, k: int = 2) -> None:
               f"Трт {probs[2]*100:.1f}%; у Первого гарантия: {forced}")
 
 
+def p1_probability(pool: int, low: int, high: int) -> float:
+    return equilibrium_probs(pool, 0, low, high, 3)[0]
+
+
+def shift_takes(base_low: int = 1, base_high: int = 2,
+                deltas=(0, 1, 2, 3, 4)) -> None:
+    """Сдвигаем min и max на delta и смотрим P1 при k=2."""
+    print("Сдвиг min/max на delta:")
+    for d in deltas:
+        lo, hi = base_low + d, base_high + d
+        pmin, pmax = part_bounds(lo, hi)
+        a = p1_probability(2 * pmin, lo, hi) * 100
+        b = p1_probability(2 * pmax, lo, hi) * 100
+        print(f"  d={d} {lo}-{hi}: P1 при ЧАСТИ {pmin} = {a:.1f}%, "
+              f"при ЧАСТИ {pmax} = {b:.1f}%")
+
+
+def shift_parts(base_low: int = 1, base_high: int = 2,
+                deltas=(0, 1, 2, 3, 4)) -> None:
+    """Сдвигаем саму ЧАСТЬ на delta (min/max не меняются)."""
+    print("Сдвиг ЧАСТИ на delta (min=1, max=2):")
+    pmin, pmax = part_bounds(base_low, base_high)
+    for d in deltas:
+        a = p1_probability(2 * (pmin + d), base_low, base_high) * 100
+        b = p1_probability(2 * (pmax + d), base_low, base_high) * 100
+        print(f"  d={d}: ЧАСТЬ {pmin+d} -> {a:.1f}%, "
+              f"ЧАСТЬ {pmax+d} -> {b:.1f}%")
+
+
 if __name__ == "__main__":
     report()
+    print()
+    shift_takes()
+    print()
+    shift_parts()
