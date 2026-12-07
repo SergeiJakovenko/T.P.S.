@@ -83,3 +83,47 @@ if __name__ == "__main__":
     for low, high in ((1, 2), (2, 3), (3, 4), (5, 10)):
         n = 2 * high
         print(f"low={low} high={high} n={n}: {statuses(n, 0, low, high)}")
+
+
+# ---------------------------------------------------------------- вероятность
+def winner_distribution(n: int, turn: int, low: int, high: int,
+                        players: int = 3) -> tuple:
+    """Распределение победителей.
+
+    Модель: если можно забрать всё — забирают (optimal); иначе все
+    допустимые ходы равновероятны.
+    """
+    @lru_cache(maxsize=None)
+    def rec(pool: int, who: int) -> tuple:
+        moves = legal(pool, low, high)
+        if not moves:
+            return (0.0,) * players
+        if pool in moves:
+            v = [0.0] * players
+            v[who] = 1.0
+            return tuple(v)
+        acc = [0.0] * players
+        for s in moves:
+            sub = rec(pool - s, (who + 1) % players)
+            for i in range(players):
+                acc[i] += sub[i]
+        return tuple(x / len(moves) for x in acc)
+    return rec(n, turn)
+
+
+def first_move_influence(n: int, low: int, high: int,
+                         players: int = 3) -> float:
+    """Влияние ходящего на победителя: максимальный сдвиг вероятности.
+
+    Сравниваем распределения победителей после всех его ходов и берём
+    максимальное изменение вероятности любого игрока.
+    """
+    moves = legal(n, low, high)
+    dists = [winner_distribution(n - s, 1 % players, low, high, players)
+             for s in moves]
+    best = 0.0
+    for i in range(len(dists)):
+        for j in range(i + 1, len(dists)):
+            for p in range(players):
+                best = max(best, abs(dists[i][p] - dists[j][p]))
+    return best
