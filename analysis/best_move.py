@@ -63,6 +63,19 @@ def residue_rule(n: int, high: int = 2):
         if r == 5:
             return 4
         return 0
+    if high == 5:
+        r = n % 7
+        if r in (1, 2):
+            return 1
+        if r == 3:
+            return 2
+        if r == 4:
+            return 3
+        if r == 5:
+            return 4
+        if r == 6:
+            return 5
+        return 0
     return None
 
 
@@ -120,5 +133,20 @@ def zero_mod6_trap(n: int, low: int = 1, high: int = 4):
             s3 = need - s2
             if s3 in legal(n - s1 - s2, low, high):
                 result[s1] = (s2, s3, n - 6)
+                break
+    return result
+
+
+def zero_mod7_trap(n: int, low: int = 1, high: int = 5):
+    """Ловушка max=5: n % 7 == 0, сумма Round = 7."""
+    if n % 7 != 0:
+        return {}
+    result = {}
+    for s1 in legal(n, low, high):
+        need = 7 - s1
+        for s2 in legal(n - s1, low, high):
+            s3 = need - s2
+            if s3 in legal(n - s1 - s2, low, high):
+                result[s1] = (s2, s3, n - 7)
                 break
     return result
