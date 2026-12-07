@@ -73,3 +73,26 @@ if __name__ == "__main__":
             cell = " ".join(f"{t}:{v*100:5.1f}%" for t, v in vals.items())
             print(f"{n:2d} | {cell} | {','.join(map(str,best)) or '='}")
         print()
+
+
+def zero_mod5_trap(n: int, low: int = 1, high: int = 3):
+    """Если n % 5 == 0: как P2/P3 удерживают P1 в этом состоянии.
+
+    Возвращает {взятие P1: (взятие P2, взятие P3, следующий n)}.
+    """
+    if n % 5 != 0:
+        return {}
+    result = {}
+    for s1 in legal(n, low, high):
+        need = 5 - s1          # сумма P2+P3, чтобы всего было 5
+        for s2 in legal(n - s1, low, high):
+            s3 = need - s2
+            if s3 in legal(n - s1 - s2, low, high):
+                result[s1] = (s2, s3, n - 5)
+                break
+    return result
+
+
+if __name__ == "__main__":
+    for n in (10, 15, 20):
+        print(f"n={n} (mod5=0): ответы {zero_mod5_trap(n)}")
