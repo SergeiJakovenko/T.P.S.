@@ -148,7 +148,7 @@ def trap_p2(n: int, high: int = 3):
     """
     p = high + 2
     r = n % p
-    if 1 <= r <= high:
+    if 1 <= r <= high and n - r > 0:   # у Второго должен быть ход
         return r
     return None
 
@@ -162,6 +162,7 @@ def trap_p3(n: int, high: int = 3):
     out = []
     for s1 in legal(n, 1, high):
         for s2 in legal(n - s1, 1, high):
-            if (n - s1 - s2) % p == 0:
+            left = n - s1 - s2
+            if left > 0 and left % p == 0:   # у Третьего должен быть ход
                 out.append((s1, s2))
     return out
