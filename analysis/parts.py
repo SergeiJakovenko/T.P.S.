@@ -64,3 +64,19 @@ if __name__ == "__main__":
     shift_takes()
     print()
     shift_parts()
+
+
+def p1_sequence(step: int, count: int = 16, low: int = 1,
+                high: int = 2) -> list:
+    """P1 для стоков step, 2*step, ..."""
+    return [(step * k, p1_probability(step * k, low, high))
+            for k in range(1, count + 1)]
+
+
+def find_period(values: list, max_period: int = 12):
+    """Ищет точный период в последовательности вероятностей."""
+    for period in range(1, max_period + 1):
+        if all(abs(values[i] - values[i + period]) < 1e-12
+               for i in range(len(values) - period)):
+            return period
+    return None
