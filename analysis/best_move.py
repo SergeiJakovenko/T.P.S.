@@ -51,3 +51,16 @@ if __name__ == "__main__":
         if best != rule:
             print(f"  расхождение при n={n}: факт {best}, правило {rule}")
     print("готово")
+
+
+def choose_move_fast(n: int, low: int = 1, high: int = 2):
+    """Быстрый идеальный ход для модели min=1, max=2.
+
+    Использует правило остатков; при равенстве берёт 1.
+    """
+    if low == 1 and high == 2:
+        r = residue_rule(n)
+        if r in (1, 2):
+            return r
+    best, _, _ = best_take(n, low, high)
+    return best or 1
