@@ -43,39 +43,14 @@ def residue_rule(n: int, high: int = 2):
         if r in (0, 1, 5):
             return 1
         return 0
-    if high == 3:
-        r = n % 5
+    if high >= 3:
+        p = high + 2          # период
+        r = n % p
+        if r == 0:
+            return 0          # ловушка
         if r in (1, 2):
             return 1
-        if r == 3:
-            return 2
-        if r == 4:
-            return 3
-        return 0
-    if high == 4:
-        r = n % 6
-        if r == 1 or r == 2:
-            return 1
-        if r == 3:
-            return 2
-        if r == 4:
-            return 3
-        if r == 5:
-            return 4
-        return 0
-    if high == 5:
-        r = n % 7
-        if r in (1, 2):
-            return 1
-        if r == 3:
-            return 2
-        if r == 4:
-            return 3
-        if r == 5:
-            return 4
-        if r == 6:
-            return 5
-        return 0
+        return r - 1          # 3->2, 4->3, ..., p-1->high
     return None
 
 
@@ -149,4 +124,18 @@ def zero_mod7_trap(n: int, low: int = 1, high: int = 5):
             if s3 in legal(n - s1 - s2, low, high):
                 result[s1] = (s2, s3, n - 7)
                 break
+    return result
+
+
+def zero_trap(n: int, high: int = 5, low: int = 1):
+    """Общая ловушка для max>=3: период high+2, сумма Round = high+2."""
+    if high < 3 or n % (high + 2) != 0:
+        return {}
+    p = high + 2
+    result = {}
+    for s1 in legal(n, low, high):
+        s2 = high + 1 - s1     # от high до 1
+        s3 = 1
+        if s3 in legal(n - s1 - s2, low, high):
+            result[s1] = (s2, s3, n - p)
     return result
