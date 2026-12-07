@@ -17,7 +17,7 @@ def tree(pool, turn, seq, out):
 if __name__ == "__main__":
     out = []
     tree(4, 0, [], out)
-    names = ["Перв", "Втор", "Тот"]
+    names = ["Перв", "Втор", "Трт"]
     for seq, winner in out:
         line = "; ".join(f"{names[t]} {s} → {left}" for t, s, left in seq)
         print(f"{line}  | победа: {names[winner]}")
