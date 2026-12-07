@@ -127,3 +127,22 @@ def first_move_influence(n: int, low: int, high: int,
             for p in range(players):
                 best = max(best, abs(dists[i][p] - dists[j][p]))
     return best
+
+
+# ---------------------------------------------------------- путь «все берут min»
+def min_path(n: int, low: int, players: int = 3) -> list:
+    """Ходы, если все берут минимум (последний — остаток)."""
+    moves = []
+    pool, turn = n, 0
+    while pool > 0:
+        take = min(low, pool)
+        moves.append((turn, take, pool - take))
+        pool -= take
+        turn = (turn + 1) % players
+    return moves
+
+
+def min_path_winner(n: int, low: int, players: int = 3):
+    """Кто выигрывает, если все берут минимум (номер с нуля)."""
+    moves = min_path(n, low, players)
+    return moves[-1][0] if moves else None
