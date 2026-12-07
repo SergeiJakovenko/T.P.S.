@@ -139,3 +139,29 @@ def zero_trap(n: int, high: int = 5, low: int = 1):
         if s3 in legal(n - s1 - s2, low, high):
             result[s1] = (s2, s3, n - p)
     return result
+
+
+def trap_p2(n: int, high: int = 3):
+    """Прямая ловушка для Второго: Первый делает ход, Второй ходит при n%p=0.
+
+    Возвращает взятие Первого или None.
+    """
+    p = high + 2
+    r = n % p
+    if 1 <= r <= high:
+        return r
+    return None
+
+
+def trap_p3(n: int, high: int = 3):
+    """Ловушка для Третьего: (взятие П1, взятие П2), после которых П3
+    ходит при n%p=0. Первый не управляет ходом Второго, поэтому это
+    не гарантия, а вариант сотрудничества/ошибки Второго.
+    """
+    p = high + 2
+    out = []
+    for s1 in legal(n, 1, high):
+        for s2 in legal(n - s1, 1, high):
+            if (n - s1 - s2) % p == 0:
+                out.append((s1, s2))
+    return out
